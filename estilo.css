@@ -1,0 +1,174 @@
+/* Salão da Fia · prévia */
+/* Títulos: Anton (condensada, quadrada, pedida pelo usuário em 2026-12-05). */
+@font-face { font-family: "Anton"; src: url("fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/jost-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/jost-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+:root {
+  /* cores da logo (traço preto, fundo branco) e do painel xadrez das fotos */
+  --tinta: #151414;
+  --papel: #f7f5f2;
+  --branco: #ffffff;
+  --cinza: #8d8884;
+  --cinza-claro: #d9d5d0;
+  --painel-escuro: #2a2827;
+  --painel-cinza: #a8a39e;
+  --titulo: "Anton", Impact, "Arial Narrow", sans-serif;
+  --texto: "Jost", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.6 var(--texto); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: .98; margin: 0; text-transform: uppercase; letter-spacing: .005em; }
+
+.aviso { background: var(--tinta); color: var(--papel); text-align: center; font-size: .8rem; letter-spacing: .08em; padding: .45rem 1rem; }
+.pendente { color: #9a5b00; font-size: .85em; font-style: normal; }
+
+/* topo */
+.topo { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 2rem; padding: .6rem clamp(1rem, 4vw, 3rem); background: rgba(247,245,242,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cinza-claro); }
+.topo-logo img { width: 74px; height: auto; }
+.menu { display: flex; gap: 1.8rem; margin-left: auto; }
+.menu a { text-decoration: none; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; position: relative; }
+.menu a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -4px; height: 1px; background: currentColor; transition: right .3s ease; }
+.menu a:hover::after, .menu a:focus-visible::after { right: 0; }
+
+.botao { display: inline-block; background: var(--tinta); color: var(--papel); text-decoration: none; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; padding: 1rem 1.6rem; border: 1px solid var(--tinta); transition: background .25s, color .25s; }
+.botao:hover, .botao:focus-visible { background: transparent; color: var(--tinta); }
+.botao-pequeno { padding: .6rem 1rem; font-size: .75rem; }
+.link-seta { display: inline-flex; gap: .5rem; align-items: center; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.link-seta::after { content: "→"; transition: transform .25s; }
+.link-seta:hover::after { transform: translateX(4px); }
+.selo { font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cinza); margin: 0 0 1rem; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); max-width: 1320px; margin: 0 auto; }
+.hero h1 { font-size: clamp(3rem, 6.6vw, 6.2rem); letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: transparent; -webkit-text-stroke: 1.5px var(--tinta); }
+.hero-sub { max-width: 32ch; margin: 1.5rem 0 2rem; color: #4a4745; }
+.hero-botoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.nota-google { display: inline-flex; align-items: center; gap: .6rem; margin-top: 2.2rem; text-decoration: none; font-size: .85rem; color: #4a4745; }
+.nota-google strong { font-family: var(--titulo); font-size: 1.8rem; font-weight: 400; color: var(--tinta); }
+.estrelas { letter-spacing: .1em; color: var(--tinta); }
+
+/* painel xadrez, como o fundo das fotos do salão */
+.painel { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 1 / 1.1; }
+.q { margin: 0; overflow: hidden; position: relative; }
+.q-escuro { background: var(--painel-escuro); }
+.q-cinza { background: var(--painel-cinza); }
+.q-escuro, .q-cinza { display: grid; place-items: center; }
+.q-logo { width: 62%; opacity: .9; }
+.q-cinza .q-logo { opacity: .75; }
+.q-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.q-foto:hover img { transform: scale(1.05); }
+
+/* faixa de serviços */
+.faixa { background: var(--tinta); color: var(--papel); overflow: hidden; padding: 1rem 0; }
+.faixa-trilho { display: flex; width: max-content; animation: rolar 40s linear infinite; }
+.faixa span { font-family: var(--titulo); text-transform: uppercase; letter-spacing: .03em; font-size: 1.6rem; padding: 0 1.4rem; white-space: nowrap; }
+.faixa span::after { content: "·"; margin-left: 2.8rem; color: var(--cinza); font-style: normal; }
+@keyframes rolar { to { transform: translateX(-50%); } }
+
+/* títulos de seção */
+.titulo-secao { max-width: 1320px; margin: 0 auto 3rem; }
+.titulo-secao h2 { font-size: clamp(2.6rem, 5vw, 4.2rem); }
+.titulo-secao .pendente { margin-top: .8rem; }
+
+/* serviços */
+.servicos { padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem); }
+.lista-servicos { list-style: none; padding: 0; margin: 0 auto; max-width: 1320px; border-top: 1px solid var(--tinta); }
+.lista-servicos li { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--cinza-claro); }
+.lista-servicos .num { font-family: var(--titulo); font-size: 1.6rem; color: var(--cinza); }
+.lista-servicos h3 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); transition: transform .3s; }
+.lista-servicos li:hover h3 { transform: translateX(8px); }
+.lista-servicos p { margin: .4rem 0 0; color: #4a4745; }
+
+/* trabalhos */
+.trabalhos { background: var(--tinta); color: var(--papel); padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem); }
+.titulo-secao.claro .selo { color: var(--painel-cinza); }
+.galeria { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 260px; gap: 12px; }
+.g { margin: 0; position: relative; overflow: hidden; background: var(--painel-escuro); }
+.g-alta { grid-row: span 2; }
+.g img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; transition: transform .8s cubic-bezier(.2,.7,.2,1), filter .4s; }
+.g:hover img { transform: scale(1.05); }
+.g figcaption { position: absolute; left: 0; bottom: 0; padding: .9rem 1.1rem; font-family: var(--titulo); text-transform: uppercase; letter-spacing: .04em; font-size: 1.2rem; background: linear-gradient(transparent, rgba(0,0,0,.65)); width: 100%; }
+.centro { text-align: center; margin: 3rem 0 0; }
+.link-seta.claro { color: var(--papel); }
+
+/* equipe */
+.equipe { padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem); }
+.lista-equipe { list-style: none; padding: 0; margin: 0 auto; max-width: 1320px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+.lista-equipe li { border-top: 1px solid var(--tinta); padding-top: 1.4rem; }
+.foto-equipe { margin: 0 0 1.2rem; aspect-ratio: 4 / 5; overflow: hidden; background: var(--painel-escuro); }
+.foto-equipe img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.lista-equipe li:hover .foto-equipe img { transform: scale(1.05); }
+.lista-equipe h3 { font-size: 1.7rem; }
+.lista-equipe p { margin: .3rem 0 0; color: var(--cinza); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* visite */
+.visite { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; max-width: 1320px; margin: 0 auto clamp(4rem, 8vw, 7rem); border: 1px solid var(--tinta); }
+.visite-bloco { padding: clamp(2rem, 4vw, 3.5rem); }
+.visite-bloco + .visite-bloco { border-left: 1px solid var(--tinta); background: var(--branco); }
+.visite h2 { font-size: clamp(2.2rem, 4vw, 3.4rem); margin-bottom: 1rem; }
+.visite h3 { font-size: 1.6rem; margin: 0 0 1rem; }
+.visite h3:not(:first-child) { margin-top: 2rem; }
+.extras { list-style: none; padding: 0; margin: 2rem 0 0; font-size: .92rem; color: #4a4745; }
+.extras li { padding: .55rem 0; border-top: 1px solid var(--cinza-claro); }
+.horario { margin: 0; }
+.horario div { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--cinza-claro); }
+.horario dt { color: var(--cinza); }
+.horario dd { margin: 0; text-align: right; }
+.fones { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 1.6rem; }
+.fones a { font-family: var(--titulo); font-size: 1.6rem; letter-spacing: .02em; text-decoration: none; }
+
+/* rodapé */
+.rodape { background: var(--tinta); color: var(--papel); text-align: center; padding: 3.5rem 1rem 5.5rem; }
+.rodape img { margin: 0 auto 1rem; width: 124px; height: auto; }
+.rodape a { text-decoration: none; letter-spacing: .1em; }
+.miudo { font-size: .75rem; color: var(--painel-cinza); margin-top: 1.5rem; }
+
+/* WhatsApp fixo */
+.zap { position: fixed; right: 1.2rem; bottom: 1.2rem; z-index: 30; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--tinta); color: var(--papel); box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: transform .25s; }
+.zap:hover, .zap:focus-visible { transform: scale(1.08); }
+
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+
+/* aparecimento ao rolar (só com JS e sem "reduzir movimento") */
+.anima .revela { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.anima .revela.visivel { opacity: 1; transform: none; }
+
+/* celular */
+@media (max-width: 860px) {
+  .menu { display: none; }
+  .topo-logo { margin-right: auto; }
+  .hero { grid-template-columns: 1fr; }
+  .painel { order: -1; }
+  .galeria { grid-template-columns: 1fr 1fr; grid-auto-rows: 200px; }
+  .lista-equipe { grid-template-columns: 1fr 1fr; }
+  .visite { grid-template-columns: 1fr; margin-left: 1rem; margin-right: 1rem; }
+  .visite-bloco + .visite-bloco { border-left: 0; border-top: 1px solid var(--tinta); }
+  .lista-servicos li { grid-template-columns: 3rem 1fr; }
+  .galeria .g:nth-child(4) { grid-row: auto; }
+  .g figcaption { font-size: 1.1rem; padding: .6rem .8rem; }
+  .lista-equipe { gap: 1.5rem 1rem; }
+  .lista-equipe h3 { font-size: 1.35rem; }
+  .lista-equipe p { font-size: .75rem; }
+}
+@media (max-width: 420px) {
+  .galeria { grid-auto-rows: 170px; }
+}
+
+/* reduzir movimento: nada se mexe sozinho */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .faixa-trilho { flex-wrap: wrap; width: auto; justify-content: center; }
+  .faixa-trilho span:nth-child(n+9) { display: none; }
+}
+/* deixa claro que a foto é um trabalho feito, não retrato do profissional */
+.foto-equipe { position: relative; }
+.foto-equipe figcaption { position: absolute; left: .6rem; bottom: .6rem; background: var(--tinta); color: var(--papel); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; padding: .25rem .5rem; }
+/* "a Fia" em letra vazada, mesmo efeito do título do topo */
+.vazado { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--tinta); }
