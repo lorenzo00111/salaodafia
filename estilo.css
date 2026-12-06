@@ -221,3 +221,19 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: .98; mar
 .foto-equipe figcaption { position: absolute; left: .6rem; bottom: .6rem; background: var(--tinta); color: var(--papel); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; padding: .25rem .5rem; }
 /* "a Fia" em letra vazada, mesmo efeito do título do topo */
 .vazado { display: block; color: transparent; -webkit-text-stroke: 1.5px var(--tinta); }
+
+/* bloco de contato no fim de todas as páginas */
+.fale { background: #1c1b1b; color: var(--papel); padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem); border-top: 1px solid #333; }
+.fale-in { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: stretch; }
+.fale h2 { font-family: var(--titulo); font-weight: 400; text-transform: uppercase; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; margin: .3rem 0 1.2rem; }
+.fale .selo { color: var(--cinza-claro); }
+.fale-end { font-size: 1.25rem; margin: 0 0 .8rem; }
+.fale-hor { color: var(--cinza-claro); font-size: .95rem; margin: 0 0 1rem; }
+.fale .fones { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin: 0 0 1.5rem; font-family: var(--titulo); font-size: 1.5rem; }
+.fale .fones a { text-decoration: none; }
+.fale-botoes { display: flex; flex-wrap: wrap; gap: .7rem; }
+.botao-borda { background: transparent; color: var(--papel); border: 1px solid var(--papel); }
+.botao-borda:hover, .botao-borda:focus-visible { background: var(--papel); color: var(--tinta); }
+.fale-mapa { min-height: 340px; border: 1px solid #444; }
+.fale-mapa iframe { width: 100%; height: 100%; min-height: 340px; border: 0; display: block; filter: grayscale(1) contrast(1.05); }
+@media (max-width: 860px) { .fale-in { grid-template-columns: minmax(0, 1fr); } }
